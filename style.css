@@ -75,7 +75,13 @@ a:hover { color: var(--navy); }
 ::selection { background: rgba(120, 191, 38, .35); }
 
 /* Headings: bold, uppercase, tight */
-h1, h2, .sources summary { font-family: var(--font-head); font-weight: 700; text-transform: uppercase; }
+h1, h2, .sources summary {
+  font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .03em;
+}
+/* If the installed headline face has no real bold, don't let the browser fake one
+   by thickening the letters (that is what looks smudged at small sizes). */
+h1, h2, .sources summary, #subtitle, thead th.corner { font-synthesis: none; }
 
 /* ---------- Header band ---------- */
 .top {
@@ -96,7 +102,7 @@ h1, h2, .sources summary { font-family: var(--font-head); font-weight: 700; text
 #subtitle {
   order: -1; margin: 0 0 10px;
   font-family: var(--font-head); font-weight: 700; font-size: 12px;
-  letter-spacing: .04em; text-transform: uppercase;
+  letter-spacing: .08em; text-transform: uppercase;
   color: rgba(255, 255, 255, .74);
 }
 h1 { font-size: 26px; line-height: 1.05; margin: 0; color: #fff; hyphens: auto; }
@@ -189,7 +195,7 @@ thead th {
 }
 thead th.corner {
   text-align: left; vertical-align: middle;
-  font-family: var(--font-head); font-size: 12px; letter-spacing: .03em;
+  font-family: var(--font-head); font-size: 12px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--grey);
 }
 thead th.app { text-align: center; min-width: 92px; }
@@ -245,6 +251,9 @@ thead th.hi { background: #e3f1d2; box-shadow: inset 0 -3px 0 var(--green); }
 .rowhead .score { float: right; margin-left: 10px; }
 .score { color: var(--grey); font-size: 12px; font-variant-numeric: tabular-nums; }
 td { text-align: center; }
+/* Column lines: each Já/Nei sits in its own box. (The first column already has
+   the OS column's right border, so lines go between cells only.) */
+td + td, thead th.app + th.app { border-left: 1px solid var(--line); }
 td.hi { background: var(--hi); }
 tbody tr:hover td:not(.hi) { background: #fafafa; }
 tbody tr:hover .rowhead { background: #fafafa; }
