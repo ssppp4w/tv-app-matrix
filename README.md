@@ -2,8 +2,10 @@
 
 A static site, hosted on GitHub Pages, that shows which streaming apps work on which TV operating systems.
 
-- **Public page:** `https://spking.github.io/tv-app-matrix/`
-- **Editor:** `https://spking.github.io/tv-app-matrix/admin.html` (not linked from the public page)
+- **Public page:** `https://<account>.github.io/tv-app-matrix/`
+- **Editor:** `https://<account>.github.io/tv-app-matrix/admin.html` (not linked from the public page)
+
+`<account>` is the GitHub account that owns this repository. The editor reads the account and repository name from its own address, so it keeps working after a transfer or rename.
 
 ## How it works
 
@@ -26,7 +28,7 @@ This is required for the data check: with "Deploy from a branch", GitHub publish
 ### Your editor token
 
 1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token** ([direct link](https://github.com/settings/personal-access-tokens/new)).
-2. **Repository access:** *Only select repositories* → `spking/tv-app-matrix`.
+2. **Repository access:** *Only select repositories* → this repository (`<account>/tv-app-matrix`).
 3. **Permissions → Repository permissions:**
    - **Contents: Read and write** (required, to save)
    - **Actions: Read-only** (optional; lets the editor tell you when the change is live)

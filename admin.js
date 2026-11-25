@@ -7,7 +7,18 @@ import { renderGuide } from "./render-guide.js";
 const cleanDetail = (d) => (d || "").trim().replace(/^\((.*)\)$/, "$1").trim();
 const label = (r) => rowLabel({ name: (r.name || "").trim(), detail: cleanDetail(r.detail) });
 
-const OWNER = "spking", REPO = "tv-app-matrix", BRANCH = "main";
+// The repo is read from the page's own address, so the editor keeps working if the
+// repository is transferred or renamed: https://<owner>.github.io/<repo>/admin.html
+// The fallback is only used when the page is served from elsewhere (e.g. localhost).
+const FALLBACK = { owner: "spking", repo: "tv-app-matrix" };
+const { OWNER, REPO } = (() => {
+  const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  return m && repo && !repo.endsWith(".html")
+    ? { OWNER: m[1], REPO: repo }
+    : { OWNER: FALLBACK.owner, REPO: FALLBACK.repo };
+})();
+const BRANCH = "main";
 const DATA_PATH = "data/matrix.json";
 const WORKFLOW_NAME = "Update & deploy";
 const TOKEN_KEY = "tvm-token";
