@@ -259,7 +259,8 @@ import { renderGuide } from "./render-guide.js";
     for (const a of data.apps) a._key = fold(a.name);
 
     document.title = data.title;
-    $("title").textContent = data.title;
+    // Headline with the "/" separators in green.
+    $("title").replaceChildren(...data.title.split(/(\/)/).map((part) => (part === "/" ? el("span", "accent", "/") : part)));
     // The deploy stamps data.version (see scripts/stamp-version.mjs).
     $("subtitle").textContent = [data.version && `útgáfa ${data.version}`, data.subtitle].filter(Boolean).join(" | ");
     // Site-wide "last updated": the date of the change being shown (stamped at deploy,
