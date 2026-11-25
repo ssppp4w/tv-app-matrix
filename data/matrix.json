@@ -143,12 +143,6 @@
   "sources": {
     "items": [
       {
-        "label": "Munnleg heimild (Des. 2024)",
-        "url": "",
-        "note": "",
-        "dead": false
-      },
-      {
         "label": "",
         "url": "https://www.ruv.is/um-ruv/opp-fra-ruv-fyrir-snjalltaeki",
         "note": "(Mars 2026)",
@@ -170,12 +164,6 @@
         "label": "",
         "url": "http://syn.is/sjonvarp",
         "note": "(Júní 2025)",
-        "dead": false
-      },
-      {
-        "label": "Munnleg heimild (Júlí 2025)",
-        "url": "",
-        "note": "",
         "dead": false
       },
       {
