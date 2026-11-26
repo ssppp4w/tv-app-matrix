@@ -305,6 +305,12 @@ import { renderGuide } from "./render-guide.js";
       $("guide-heading").textContent = data.guide.title || "Leiðavísir";
       $("guide").hidden = false;
     }
+
+    // Print the dropdowns (Leiðavísir, Heimildir) open, then restore them.
+    const dropdowns = [...document.querySelectorAll("main details")];
+    let was = [];
+    addEventListener("beforeprint", () => { was = dropdowns.map((d) => d.open); dropdowns.forEach((d) => { d.open = true; }); });
+    addEventListener("afterprint", () => { dropdowns.forEach((d, i) => { d.open = was[i]; }); });
   }
 
   init();
