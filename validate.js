@@ -7,7 +7,7 @@
 //   title, subtitle, cornerLabel: string
 //   apps:    [{ name, logo? }]                      logo = "logos/<file>"
 //   rows:    [{ name, detail, values: ["Já"|"Nei", …one per app] }]   detail = TV brands, shown in the ⓘ
-//   guide:   { title, text }                         "Leiðavísir" box; hidden while text is empty
+//   guide:   { title, text }                         "Leiðavísir" box; hidden while text is empty (format: render-guide.js)
 //   sources: { items: [{ label, url, note, dead }] }
 // }
 

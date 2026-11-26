@@ -18,6 +18,24 @@ admin.html ──(your GitHub token)──▶ commit to main ──▶ check dat
 - **Invalid data never reaches the site.** The editor checks before saving, and every deploy re-checks with the same rules (`validate.js`). If the check fails, nothing is deployed and the site keeps its last good version. This also covers edits made directly on GitHub.
 - Every save is a commit with a plain-language message, such as "Vísir á WebOS (LG): Nei → Já". The full history is on GitHub, and any change can be undone there.
 
+### Readable without JavaScript
+
+Every deploy writes the finished page into the published `index.html` (`scripts/prerender.mjs`): the matrix as a real table with Já/Nei as text, the TV brands, the Leiðavísir, the sources, the date and the version. Search engines, link previews and AI tools can read it all without running scripts. `app.js` then runs on top for search, the ⓘ tooltips and the card layout on phones. The `index.html` in the repo stays an empty template; only the deployed copy is filled in.
+
+The deploy also publishes:
+
+- a page title, description, canonical link, Open Graph tags and a schema.org `Dataset` description, all generated from the data
+- `matrix.md`, the same content as plain Markdown, linked from the footer
+- `sitemap.xml`
+
+The deploy stops (and the site keeps its last good version) if any system, app, brand or source is missing from the generated HTML. `admin.html` stays `noindex`.
+
+To check what a crawler sees:
+
+```bash
+curl -s https://<account>.github.io/tv-app-matrix/ | grep -o 'Vísir'
+```
+
 ## One-time setup
 
 ### Pages
@@ -46,7 +64,7 @@ Open `admin.html` and connect. You can then:
 - **Add an operating system** with **+ Stýrikerfi**. The name is what everyone sees, so include anything that tells rows apart (for example `TitanOS 2024+`). Put the TV brands in *Sjónvörp*, for example `Hisense`. They appear behind a small ⓘ next to the name (on hover, or a tap on phones) and are still found by search.
 - **Add an app** with **+ App**, then click its logo tile to upload a logo. PNG, JPG, WebP and SVG all work; square logos look best. Images are scaled down automatically.
 - **Reorder** with ▲ ▼ ◀ ▶, **delete** with ✕, and **remove a logo** with ⌫.
-- **Write the Leiðavísir** (guide box) below the matrix. A blank line starts a new paragraph, lines starting with `- ` become bullet points, and web addresses become links. A preview shows how it will look. The box is hidden on the public page while the text is empty.
+- **Write the Leiðavísir** (guide box) below the matrix. A blank line starts a new paragraph, lines starting with `## ` become subheadings, lines starting with `- ` become bullet points, and web addresses become links. A preview shows how it will look. The box is hidden on the public page while the text is empty.
 - **Edit general text and sources** below that. Tick *Úrelt* (outdated) to show a source as dead.
 
 **Vista og birta** (save and publish) lists your changes for confirmation, then saves them as a single commit. The editor follows the deploy and tells you when the change is live, which usually takes about a minute. The footer's "Síðast uppfært" date and the version number update themselves with every change to the site. Who changed what, and when, is in the repo's commit history.
@@ -72,11 +90,12 @@ Version 5.0 is the release that replaces the Google Sheet. Version 4.0 was the f
 | `index.html`, `app.js`, `style.css` | The public page |
 | `admin.html`, `admin.js`, `admin.css` | The editor |
 | `validate.js` | Data rules, shared by the editor and the deploy check |
-| `render-guide.js` | Formats the Leiðavísir text, shared by the page and the editor preview |
+| `render-guide.js` | Formats the Leiðavísir text, shared by the page, the editor preview and the deploy's pre-rendering |
 | `data/matrix.json` | The matrix, title texts and sources |
 | `version.json` | Main version number and counting base for "útgáfa X.Y" |
 | `scripts/stamp-version.mjs` | Writes the version into the deployed copy of the data |
 | `scripts/cache-bust.mjs` | Tags script, stylesheet and logo URLs in the deployed copy with the commit, so browsers load the new files right after a deploy |
+| `scripts/prerender.mjs` | Writes the finished HTML, search-engine tags, `matrix.md` and `sitemap.xml` into the deployed copy |
 | `logos/` | App logos, referenced from `data/matrix.json` |
 | `scripts/check.mjs` | Deploy check (`npm run check`) |
 | `.github/workflows/site.yml` | Check and deploy on every push to `main` |

@@ -150,9 +150,14 @@ import { renderGuide } from "./render-guide.js";
     return el("span", "score", `${yes}/${row.values.length}`);
   }
 
+  // The TV brands (row.detail) as visible text under the OS name, as well as in the ⓘ.
+  const brands = (row) => (row.detail ? el("span", "os-brands", row.detail) : "");
+
   function renderTable(rows, hiApps) {
     const t = $("matrix");
     t.replaceChildren();
+    // Same caption as the pre-rendered page (scripts/prerender.mjs).
+    t.append(el("caption", "sr-only", "Hvaða öpp virka á hvaða stýrikerfi sjónvarps. Línur eru stýrikerfi, dálkar eru öpp."));
     const thead = el("thead"), htr = el("tr");
     const corner = el("th", "corner", data.cornerLabel);
     corner.scope = "col";
@@ -170,7 +175,7 @@ import { renderGuide } from "./render-guide.js";
       const tr = el("tr");
       const th = el("th", "rowhead");
       th.scope = "row";
-      th.append(osLabel(r, "div"), score(r));
+      th.append(osLabel(r, "div"), score(r), brands(r));
       tr.append(th);
       r.values.forEach((v, i) => {
         const td = el("td", hiApps.has(i) ? "hi" : "");
@@ -188,7 +193,9 @@ import { renderGuide } from "./render-guide.js";
     for (const r of rows) {
       const card = el("article", "card");
       const head = el("header");
-      head.append(osLabel(r, "h2"), score(r));
+      const name = el("div", "card-os");
+      name.append(osLabel(r, "h2"), brands(r));
+      head.append(name, score(r));
       const list = el("ul");
       // Highlighted apps first, so the answer is at the top of the card.
       const order = data.apps.map((_, i) => i).sort((a, b) => hiApps.has(b) - hiApps.has(a));
@@ -230,6 +237,7 @@ import { renderGuide } from "./render-guide.js";
     if (!src || !src.items.length) return;
     $("sources-meta").textContent = `(${src.items.length})`;
     const ol = $("sources-list");
+    ol.replaceChildren();
     for (const item of src.items) {
       const li = el("li", item.dead ? "dead" : "");
       if (item.dead) li.title = "Hlekkur ekki lengur virkur";
@@ -247,18 +255,25 @@ import { renderGuide } from "./render-guide.js";
   }
 
   async function init() {
+    // The deployed page carries its data (and the finished HTML, see
+    // scripts/prerender.mjs), so it needs no fetch. A plain copy of index.html, e.g.
+    // a local preview, loads data/matrix.json instead.
+    const embedded = $("matrix-data");
     try {
-      const res = await fetch("data/matrix.json", { cache: "no-cache" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      data = await res.json();
+      if (embedded) data = JSON.parse(embedded.textContent);
+      else {
+        const res = await fetch("data/matrix.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        data = await res.json();
+      }
     } catch (e) {
-      $("status").textContent = "Ekki tókst að hlaða gögnum (" + e.message + ").";
+      // A pre-rendered page is already complete; it just stays without search.
+      if (!embedded) $("status").textContent = "Ekki tókst að hlaða gögnum (" + e.message + ").";
       return;
     }
     for (const r of data.rows) { r.label = r.detail ? `${r.name} (${r.detail})` : r.name; r._key = fold(r.label); }
     for (const a of data.apps) a._key = fold(a.name);
 
-    document.title = data.title;
     // Headline with the "/" separators in green.
     $("title").replaceChildren(...data.title.split(/(\/)/).map((part) => (part === "/" ? el("span", "accent", "/") : part)));
     // The deploy stamps data.version (see scripts/stamp-version.mjs).
@@ -290,12 +305,6 @@ import { renderGuide } from "./render-guide.js";
       $("guide-heading").textContent = data.guide.title || "Leiðavísir";
       $("guide").hidden = false;
     }
-
-    // Print the sources expanded.
-    const det = document.querySelector("#sources details");
-    let was;
-    addEventListener("beforeprint", () => { was = det.open; det.open = true; });
-    addEventListener("afterprint", () => { det.open = was; });
   }
 
   init();

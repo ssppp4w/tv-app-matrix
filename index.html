@@ -7,6 +7,7 @@
   <title>App Matrix</title>
   <meta name="description" content="Samhæfni streymisveitna og sjónvarpsstýrikerfa">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='17' rx='3' fill='none' stroke='%232f6fde' stroke-width='3'/%3E%3Cpath d='M10 28h12' stroke='%232f6fde' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -37,16 +38,15 @@
       <div id="guide-body" class="guide-body"></div>
     </section>
 
-    <section id="sources" class="sources" hidden>
-      <details>
-        <summary>Heimildir <span id="sources-meta" class="muted"></span></summary>
-        <ol id="sources-list"></ol>
-      </details>
+    <section id="sources" class="sources" hidden aria-labelledby="sources-title">
+      <h2 id="sources-title">Heimildir <span id="sources-meta" class="muted"></span></h2>
+      <ol id="sources-list"></ol>
     </section>
   </main>
 
   <footer id="site-footer" class="site-footer" hidden>
     <span id="site-updated"></span>
+    <span class="data-links">Gögnin: <a href="data/matrix.json" type="application/json">JSON</a> · <a href="matrix.md" type="text/markdown">texti (Markdown)</a></span>
   </footer>
 </body>
 </html>
