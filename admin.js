@@ -10,7 +10,7 @@ const label = (r) => rowLabel({ name: (r.name || "").trim(), detail: cleanDetail
 // The repo is read from the page's own address, so the editor keeps working if the
 // repository is transferred or renamed: https://<owner>.github.io/<repo>/admin.html
 // The fallback is only used when the page is served from elsewhere (e.g. localhost).
-const FALLBACK = { owner: "spking", repo: "tv-app-matrix" };
+const FALLBACK = { owner: "ssppp4w", repo: "tv-app-matrix" };
 const { OWNER, REPO } = (() => {
   const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
   const repo = location.pathname.split("/").filter(Boolean)[0];
