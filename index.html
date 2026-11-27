@@ -9,6 +9,13 @@
     dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXJRHKBQ"></script>
+  <!-- Google Analytics (GA4), loaded directly; don't also add a GA4 tag for this ID in GTM, or visits count twice -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1NXKMJE5QC"></script>
+  <script>
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-1NXKMJE5QC");
+  </script>
   <meta name="theme-color" content="#0e2d7b">
   <title>App Matrix</title>
   <meta name="description" content="Samhæfni streymisveitna og sjónvarpsstýrikerfa">
