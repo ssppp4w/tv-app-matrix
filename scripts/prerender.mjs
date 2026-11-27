@@ -37,7 +37,8 @@ for (const r of data.rows) for (const part of (r.detail || "").split(",")) {
 }
 const appNames = data.apps.map((a) => a.name);
 
-const pageTitle = `Hvaða öpp virka á hvaða sjónvarpi? ${appNames.slice(0, 3).join(", ")} og fleiri á ${list(brandNames)}`;
+// Browser tab and search-result title: the editor's Titill plus what the page answers.
+const pageTitle = `${data.title}: hvaða öpp virka á hvaða sjónvarpi?`;
 const description = `Virkar appið á sjónvarpinu þínu? Tafla sem sýnir hvort ${list(appNames)} virka á `
   + `${list(data.rows.map(rowLabel))}.` + (date ? ` Síðast uppfært ${date}.` : "");
 const CAPTION = "Hvaða öpp virka á hvaða stýrikerfi sjónvarps. Línur eru stýrikerfi, dálkar eru öpp.";
